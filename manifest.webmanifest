@@ -1,15 +1,15 @@
 {
   "id": "./",
-  "name": "PM SHRI KV OF Medak — Annual Day",
-  "short_name": "KV Medak Annual Day",
-  "description": "Annual Day portal for PM SHRI Kendriya Vidyalaya Ordnance Factory Medak.",
+  "name": "Library Publications Portal — PM SHRI KV OF Medak",
+  "short_name": "KV Medak Library",
+  "description": "School library publications and updates from PM SHRI Kendriya Vidyalaya Ordnance Factory Medak.",
   "lang": "en-IN",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#f5f7fb",
-  "theme_color": "#101d3d",
+  "background_color": "#f6effb",
+  "theme_color": "#4b087b",
   "icons": [
     { "src": "./assets/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
   ]
