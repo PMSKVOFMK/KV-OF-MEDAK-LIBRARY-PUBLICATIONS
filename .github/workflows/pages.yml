@@ -1,4 +1,4 @@
-name: Deploy Annual Day website to GitHub Pages
+name: Deploy Library Publications Portal to GitHub Pages
 
 on:
   push:
