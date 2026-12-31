@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#4b2585">
+<title>Library Publications | PM SHRI KV OF Medak</title>
+<style>
+:root{--purple:#4b2585;--deep:#29124f;--gold:#f2b84b;--ink:#242039;--muted:#6d6880;--paper:#f7f5fc;--line:#e8e2f2}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:var(--paper);color:var(--ink)}
+header{background:linear-gradient(120deg,var(--deep),#6338a0);color:#fff;padding:24px clamp(18px,5vw,70px) 30px}
+.top{display:flex;align-items:center;gap:14px}.mark{width:48px;height:48px;border:1px solid #ffffff80;border-radius:14px;display:grid;place-items:center;font-weight:800;letter-spacing:.5px}
+.brand small{display:block;color:#e5d9f7;font-size:12px;letter-spacing:1.4px;text-transform:uppercase}.brand strong{font-size:18px}
+.hero{max-width:850px;padding:40px 0 20px}.eyebrow{color:#f6d48d;text-transform:uppercase;letter-spacing:2px;font-size:12px;font-weight:700}.hero h1{font-size:clamp(32px,5vw,54px);line-height:1.05;margin:12px 0}.hero p{color:#e9e0f5;line-height:1.65;max-width:650px;margin:0}
+main{max-width:1180px;margin:auto;padding:28px 20px 60px}.tools{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 22px}.tools input,.tools select{background:white;border:1px solid var(--line);border-radius:12px;padding:13px 15px;font:inherit;color:var(--ink)}.tools input{flex:1;min-width:220px}.tools select{min-width:160px}
+.sectionhead{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:26px 0 16px}.sectionhead h2{margin:0;font-size:22px}.sectionhead span{font-size:13px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:18px}.card{background:#fff;border:1px solid var(--line);border-radius:17px;overflow:hidden;box-shadow:0 8px 24px #28134b0a}.cover{height:155px;background:linear-gradient(135deg,#e9def8,#cbb7e9);display:grid;place-items:center;color:var(--purple);font-weight:800;font-size:28px;letter-spacing:2px}.body{padding:17px}.tag{display:inline-block;background:#f0eafa;color:var(--purple);font-size:11px;font-weight:700;padding:6px 9px;border-radius:20px}.body h3{font-size:17px;margin:12px 0 7px}.body p{font-size:13px;color:var(--muted);line-height:1.5;min-height:39px}.meta{font-size:12px;color:#817a91;margin-top:12px}.empty{display:none;background:white;border:1px dashed #c9bddb;border-radius:14px;padding:30px;text-align:center;color:var(--muted)}
+footer{background:#24113f;color:#e8def5;padding:22px;text-align:center;font-size:13px}footer strong{color:white}
+@media(max-width:560px){.hero{padding-top:30px}.sectionhead{align-items:start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top"><div class="mark">KV</div><div class="brand"><small>PM SHRI Kendriya Vidyalaya</small><strong>Ordnance Factory Medak</strong></div></div>
+ <section class="hero"><div class="eyebrow">School Library · Digital Collection</div><h1>Library Publications</h1><p>Explore newsletters, magazines, student publications and other literary works from PM SHRI Kendriya Vidyalaya Ordnance Factory Medak.</p></section>
+</header>
+<main>
+ <div class="tools">
+  <input id="search" type="search" placeholder="Search publications by title or keyword…" aria-label="Search publications">
+  <select id="category" aria-label="Filter by category"><option value="">All categories</option><option>Newsletter</option><option>Magazine</option><option>Annual Publication</option><option>Student Work</option><option>Other</option></select>
+  <select id="year" aria-label="Filter by year"><option value="">All years</option></select>
+ </div>
+ <div class="sectionhead"><h2>Publication collection</h2><span id="count">0 publications</span></div>
+ <div class="grid" id="grid"></div><div class="empty" id="empty">No publications match your search. Please try another keyword or filter.</div>
+</main>
+<footer><strong>IT Department | PM SHRI Kendriya Vidyalaya Ordnance Factory Medak</strong><br>Library Publications · Digital Archive</footer>
+<script>
+const publications = [
+ {title:"Sample publication — replace with school publication",category:"Newsletter",year:"2026",description:"This is a clearly marked sample card. Replace it with an approved school publication and its PDF file."}
+];
+const grid=document.getElementById('grid'),search=document.getElementById('search'),category=document.getElementById('category'),year=document.getElementById('year'),empty=document.getElementById('empty'),count=document.getElementById('count');
+[...new Set(publications.map(p=>p.year))].sort().reverse().forEach(y=>{const o=document.createElement('option');o.value=y;o.textContent=y;year.appendChild(o)});
+function render(){const q=search.value.toLowerCase(),c=category.value,y=year.value;const rows=publications.filter(p=>(!q||(p.title+' '+p.description).toLowerCase().includes(q))&&(!c||p.category===c)&&(!y||p.year===y));grid.innerHTML=rows.map(p=>'<article class="card"><div class="cover" aria-label="Publication cover placeholder">LIBRARY</div><div class="body"><span class="tag">'+p.category+'</span><h3>'+p.title+'</h3><p>'+p.description+'</p><div class="meta">'+p.year+' · Sample record</div></div></article>').join('');empty.style.display=rows.length?'none':'block';count.textContent=rows.length+' publication'+(rows.length===1?'':'s')}
+[search,category,year].forEach(el=>el.addEventListener('input',render));render();
+</script>
+</body>
+</html>
