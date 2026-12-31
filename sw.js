@@ -1,4 +1,4 @@
-const CACHE_NAME = "kv-medak-annual-day-v1";
+const CACHE_NAME = "kv-medak-library-publications-v2";
 const CORE_ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./assets/icon.svg"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(CORE_ASSETS)).then(() => self.skipWaiting()));
